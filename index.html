@@ -1242,12 +1242,12 @@
           </div>
           <div class="field" style="margin-top: 16px;">
             <label for="buffer">Cash buffer (after settlement)</label>
-            <p class="hint" id="bufferHint">Reserve for emergencies — default updates with your repayments ($20k min or 3 months)</p>
+            <p class="hint" id="bufferHint">Reserve for emergencies — default updates with your repayments ($50k min or 3 months)</p>
             <div class="input-row">
               <span class="prefix">$</span>
-              <input type="number" id="buffer" value="20000" step="1000" min="0">
+              <input type="number" id="buffer" value="50000" step="1000" min="0">
             </div>
-            <input type="range" id="bufferSlider" min="0" max="150000" step="1000" value="20000">
+            <input type="range" id="bufferSlider" min="0" max="150000" step="1000" value="50000">
             <button type="button" class="reset-link" id="resetBuffer">↺ Reset to recommended amount</button>
           </div>
           <div class="extras-note" id="lmiBufferNote"></div>
@@ -1408,7 +1408,7 @@
         <tr><td>LVR</td><td>Loan ÷ purchase price — based on deposit only; stamp duty and fees are separate (lender may use valuation if different)</td></tr>
         <tr><td>Monthly repayments</td><td>Standard P&amp;I amortisation; max 30-year term per scheme guidance</td></tr>
         <tr><td>LMI estimate</td><td>Indicative % of loan by LVR band if above 80%; $0 under First Home Guarantee</td></tr>
-        <tr><td>Cash buffer</td><td>Adjustable; default is greater of $20,000 or 3× monthly repayment</td></tr>
+        <tr><td>Cash buffer</td><td>Adjustable; default is greater of $50,000 or 3× monthly repayment</td></tr>
         <tr><td>Conveyancing estimate</td><td>NSW typical professional fees ~$1,300–$2,400 by price (industry guides 2026/27)</td></tr>
         <tr><td>Search estimate</td><td>Disbursements ~$300–$650 by price (title, council, water, rates certificates)</td></tr>
         <tr><td>Preparedness extras</td><td>Moving, pest inspection, building &amp; home insurance (1st year), council rates — indicative defaults by price</td></tr>
@@ -1517,7 +1517,7 @@
     const FHBG_DEPOSIT_RATE = 0.05;
     // Revenue NSW FHBAS: concessional duty only when dutiable value is above $800k and below $1M.
     const NSW_FHB_STAMP_DUTY_CAP = 1000000;
-    const BUFFER_MIN = 20000;
+    const BUFFER_MIN = 50000;
     const BUFFER_MONTHS = 3;
 
     // Indicative LMI midpoints by LVR band (varies by lender/insurer — get a formal quote)
