@@ -999,10 +999,26 @@
           </div>
           <div class="field">
             <label for="reg">Land registry (NSW LRS)</label>
-            <p class="hint">Statutory 2026/27: ~$183 transfer registration + ~$183 mortgage (PEXA extra)</p>
+            <p class="hint">Statutory 2026/27: ~$183 transfer registration + ~$183 mortgage</p>
             <div class="input-row">
               <span class="prefix">$</span>
               <input type="number" id="reg" value="366" step="10" min="0">
+            </div>
+          </div>
+          <div class="field">
+            <label for="pexa">PEXA / e-conveyancing fee</label>
+            <p class="hint">Mandatory electronic settlement platform fee: ~$146 transfer + ~$73 mortgage lodgement (2026/27)</p>
+            <div class="input-row">
+              <span class="prefix">$</span>
+              <input type="number" id="pexa" value="219" step="10" min="0">
+            </div>
+          </div>
+          <div class="field">
+            <label for="loanFee">Loan application fee</label>
+            <p class="hint">Many lenders waive this for standard home loans; others charge $150–$800 establishment/valuation</p>
+            <div class="input-row">
+              <span class="prefix">$</span>
+              <input type="number" id="loanFee" value="0" step="50" min="0">
             </div>
           </div>
           <div class="field">
@@ -1028,11 +1044,11 @@
             </div>
           </div>
           <div class="field">
-            <label for="pest">Pest inspection</label>
-            <p class="hint">Pre-purchase pest / termite report (~$300–$600)</p>
+            <label for="pest">Building &amp; pest inspection</label>
+            <p class="hint">Combined pre-purchase report — cheaper than booking separately (~$400–$750)</p>
             <div class="input-row">
               <span class="prefix">$</span>
-              <input type="number" id="pest" value="450" step="50" min="0">
+              <input type="number" id="pest" value="550" step="50" min="0">
             </div>
           </div>
           <div class="field">
@@ -1142,9 +1158,11 @@
           <tr><td>Conveyancing fees</td><td id="fhbgCostConveyancing">—</td></tr>
           <tr><td>Searches &amp; certificates</td><td id="fhbgCostSearches">—</td></tr>
           <tr><td>Land registry (NSW LRS)</td><td id="fhbgCostReg">—</td></tr>
+          <tr><td>PEXA / e-conveyancing fee</td><td id="fhbgCostPexa">—</td></tr>
+          <tr><td>Loan application fee</td><td id="fhbgCostLoanFee">—</td></tr>
           <tr><td>Miscellaneous</td><td id="fhbgCostMisc">—</td></tr>
           <tr><td>Moving costs</td><td id="fhbgCostMoving">—</td></tr>
-          <tr><td>Pest inspection</td><td id="fhbgCostPest">—</td></tr>
+          <tr><td>Building &amp; pest inspection</td><td id="fhbgCostPest">—</td></tr>
           <tr><td>Building insurance (1st year)</td><td id="fhbgCostBuildingInsurance">—</td></tr>
           <tr><td>Home insurance (1st year)</td><td id="fhbgCostHomeInsurance">—</td></tr>
           <tr><td>Council costs</td><td id="fhbgCostCouncil">—</td></tr>
@@ -1378,9 +1396,11 @@
             <tr><td>Conveyancing fees</td><td id="costConveyancing">—</td></tr>
             <tr><td>Searches &amp; certificates</td><td id="costSearches">—</td></tr>
             <tr><td>Land registry (NSW LRS)</td><td id="costReg">—</td></tr>
+            <tr><td>PEXA / e-conveyancing fee</td><td id="costPexa">—</td></tr>
+            <tr><td>Loan application fee</td><td id="costLoanFee">—</td></tr>
             <tr><td>Miscellaneous (rates, etc.)</td><td id="costMisc">—</td></tr>
             <tr><td>Moving costs</td><td id="costMoving">—</td></tr>
-            <tr><td>Pest inspection</td><td id="costPest">—</td></tr>
+            <tr><td>Building &amp; pest inspection</td><td id="costPest">—</td></tr>
             <tr><td>Building insurance (1st year)</td><td id="costBuildingInsurance">—</td></tr>
             <tr><td>Home insurance (1st year)</td><td id="costHomeInsurance">—</td></tr>
             <tr><td>Council costs</td><td id="costCouncil">—</td></tr>
@@ -1411,8 +1431,10 @@
         <tr><td>Cash buffer</td><td>Adjustable; default is greater of $50,000 or 3× monthly repayment</td></tr>
         <tr><td>Conveyancing estimate</td><td>NSW typical professional fees ~$1,300–$2,400 by price (industry guides 2026/27)</td></tr>
         <tr><td>Search estimate</td><td>Disbursements ~$300–$650 by price (title, council, water, rates certificates)</td></tr>
-        <tr><td>Preparedness extras</td><td>Moving, pest inspection, building &amp; home insurance (1st year), council rates — indicative defaults by price</td></tr>
-        <tr><td>Not included</td><td>LMI (waived if scheme applies), foreign buyer 9% surcharge, FHOG grant, PEXA (~$130+), strata levies, ongoing utilities</td></tr>
+        <tr><td>Preparedness extras</td><td>Moving, building &amp; pest inspection, building &amp; home insurance (1st year), council rates — indicative defaults by price</td></tr>
+        <tr><td>PEXA fee</td><td>Mandatory e-conveyancing lodgement: ~$146.30 transfer + ~$73.04 mortgage (2026/27)</td></tr>
+        <tr><td>Loan application fee</td><td>Defaults to $0 — many lenders waive it; others charge $150–$800, check your loan offer</td></tr>
+        <tr><td>Not included</td><td>LMI (waived if scheme applies), foreign buyer 9% surcharge, FHOG grant (new builds only), strata search/levies, ongoing utilities</td></tr>
       </table>
       <p class="fhbg-disclaimer" style="margin-top: 12px; margin-bottom: 0;">
         Sources: <a href="https://www.revenue.nsw.gov.au/taxes-duties-levies-royalties/transfer-duty/understanding-transfer-duty/calculate-transfer-duty" target="_blank" rel="noopener">Revenue NSW transfer duty</a>,
@@ -1436,6 +1458,8 @@
 
     const DEFAULT_LEGAL = 1000;
     const DEFAULT_MISC = 1000;
+    const DEFAULT_PEXA = 219;
+    const DEFAULT_LOAN_FEE = 0;
     const LRS_TRANSFER_REG = 183;
     const LRS_MORTGAGE_REG = 183;
 
@@ -1466,7 +1490,7 @@
     function calcPreparednessDefaults(price) {
       return {
         moving: price <= 600000 ? 1500 : price <= 1000000 ? 2000 : 2500,
-        pest: 450,
+        pest: 550,
         buildingInsurance: price <= 600000 ? 1200 : price <= 1000000 ? 1500 : price <= 1500000 ? 1800 : 2200,
         homeInsurance: 600,
         council: Math.round(Math.min(2500, Math.max(400, price * 0.0004)))
@@ -1492,7 +1516,7 @@
     }
 
     function readSettlementFees() {
-      return readFee('legal') + readFee('conveyancing') + readFee('searches') + readFee('reg') + readFee('misc');
+      return readFee('legal') + readFee('conveyancing') + readFee('searches') + readFee('reg') + readFee('pexa') + readFee('loanFee') + readFee('misc');
     }
 
     function calcDepositForTargetLvr(price, targetLvr) {
@@ -1705,6 +1729,8 @@
       const price = Math.max(0, Number(document.getElementById('price').value) || 0);
       document.getElementById('legal').value = DEFAULT_LEGAL;
       document.getElementById('misc').value = DEFAULT_MISC;
+      document.getElementById('pexa').value = DEFAULT_PEXA;
+      document.getElementById('loanFee').value = DEFAULT_LOAN_FEE;
       conveyancingManual = false;
       searchesManual = false;
       registryManual = false;
@@ -1741,6 +1767,8 @@
       const conveyancing = Math.max(0, Number(document.getElementById('conveyancing').value) || 0);
       const searches = Math.max(0, Number(document.getElementById('searches').value) || 0);
       const reg = Math.max(0, Number(document.getElementById('reg').value) || 0);
+      const pexa = readFee('pexa');
+      const loanFee = readFee('loanFee');
       const misc = readFee('misc');
       const preparedness = readPreparednessCosts();
       const preparednessTotal = sumPreparednessCosts(preparedness);
@@ -1826,6 +1854,8 @@
       document.getElementById('costConveyancing').textContent = fmt(conveyancing);
       document.getElementById('costSearches').textContent = fmt(searches);
       document.getElementById('costReg').textContent = fmt(reg);
+      document.getElementById('costPexa').textContent = fmt(pexa);
+      document.getElementById('costLoanFee').textContent = fmt(loanFee);
       document.getElementById('costMisc').textContent = fmt(misc);
       updatePreparednessDisplay(preparedness);
       document.getElementById('costTotal').textContent = fmt(totalCosts);
@@ -1898,6 +1928,8 @@
       const conveyancing = readFee('conveyancing');
       const searches = readFee('searches');
       const reg = readFee('reg');
+      const pexa = readFee('pexa');
+      const loanFee = readFee('loanFee');
       const misc = readFee('misc');
       const preparedness = readPreparednessCosts();
       const preparednessTotal = sumPreparednessCosts(preparedness);
@@ -1942,6 +1974,8 @@
       document.getElementById('fhbgCostConveyancing').textContent = fmt(conveyancing);
       document.getElementById('fhbgCostSearches').textContent = fmt(searches);
       document.getElementById('fhbgCostReg').textContent = fmt(reg);
+      document.getElementById('fhbgCostPexa').textContent = fmt(pexa);
+      document.getElementById('fhbgCostLoanFee').textContent = fmt(loanFee);
       document.getElementById('fhbgCostMisc').textContent = fmt(misc);
       updatePreparednessDisplay(preparedness);
       document.getElementById('fhbgCostCashTotal').textContent = fmt(totalCash);
