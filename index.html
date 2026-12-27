@@ -6,24 +6,24 @@
   <title>Home Loan & LVR Calculator</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f3f7f6;
       --surface: #ffffff;
-      --text: #1a2332;
-      --muted: #5c6b7a;
-      --border: #dde3ea;
-      --loan: #3b6fd9;
-      --loan-light: #e8f0fe;
-      --cash: #1f9d6a;
-      --cash-light: #e6f7ef;
-      --fees: #e07b39;
-      --fees-light: #fdf0e8;
-      --interest: #9333ea;
-      --interest-light: #f3e8ff;
-      --principal-pay: #0284c7;
-      --principal-pay-light: #e0f2fe;
-      --warn: #d97706;
-      --danger: #dc2626;
-      --shadow: 0 8px 30px rgba(26, 35, 50, 0.08);
+      --text: #16242b;
+      --muted: #56707a;
+      --border: #d7e3e1;
+      --loan: #0f766e;
+      --loan-light: #e3f3f0;
+      --cash: #15803d;
+      --cash-light: #e3f7ea;
+      --fees: #c2410c;
+      --fees-light: #fbe9e0;
+      --interest: #6d28d9;
+      --interest-light: #ede3fb;
+      --principal-pay: #0369a1;
+      --principal-pay-light: #dcf0f9;
+      --warn: #b45309;
+      --danger: #b91c1c;
+      --shadow: 0 8px 30px rgba(22, 36, 43, 0.08);
       --radius: 16px;
     }
 
@@ -484,14 +484,14 @@
     }
 
     .input-lvr-formula .formula-box.result.lvr-warn {
-      background: #fef3c7;
+      background: #fdecd3;
       border-color: var(--warn);
     }
 
     .input-lvr-formula .formula-box.result.lvr-warn .fb-value { color: var(--warn); }
 
     .input-lvr-formula .formula-box.result.lvr-danger {
-      background: #fee2e2;
+      background: #fbdedd;
       border-color: var(--danger);
     }
 
@@ -620,9 +620,9 @@
     }
 
     .alert.show { display: block; }
-    .alert.warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-    .alert.danger { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-    .alert.info { background: var(--cash-light); color: #065f46; border: 1px solid #6ee7b7; }
+    .alert.warn { background: #fdecd3; color: #7c3a0a; border: 1px solid #f0b870; }
+    .alert.danger { background: #fbdedd; color: #7f1d1d; border: 1px solid #e29c9a; }
+    .alert.info { background: var(--cash-light); color: #14532d; border: 1px solid #86d8a4; }
 
     .house-icon {
       font-size: 2rem;
@@ -674,13 +674,13 @@
     }
 
     .fhbg-card {
-      border-color: #a7d4b8;
-      background: linear-gradient(180deg, #f8fdf9 0%, var(--surface) 120px);
+      border-color: #a9d9bb;
+      background: linear-gradient(180deg, #f1faf4 0%, var(--surface) 120px);
     }
 
     .fhbg-card h2 .badge {
-      background: #dcfce7;
-      color: #166534;
+      background: #e3f7ea;
+      color: #14532d;
     }
 
     .fhbg-disclaimer {
@@ -729,8 +729,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #dcfce7;
-      color: #166534;
+      background: #e3f7ea;
+      color: #14532d;
       font-size: 0.8rem;
       font-weight: 650;
       padding: 6px 12px;
@@ -793,8 +793,8 @@
     }
 
     .tab-btn[data-tab="fhbg"].active {
-      border-bottom-color: #22c55e;
-      color: #166534;
+      border-bottom-color: #16a34a;
+      color: #14532d;
     }
 
     .tab-panel {
@@ -807,8 +807,8 @@
     }
 
     .tab-panel.fhbg-panel {
-      border-color: #a7d4b8;
-      background: linear-gradient(180deg, #f8fdf9 0%, var(--surface) 120px);
+      border-color: #a9d9bb;
+      background: linear-gradient(180deg, #f1faf4 0%, var(--surface) 120px);
     }
 
     .tab-panel .card-inner-title {
@@ -832,8 +832,8 @@
     }
 
     .tab-panel.fhbg-panel .card-inner-title .badge {
-      background: #dcfce7;
-      color: #166534;
+      background: #e3f7ea;
+      color: #14532d;
     }
 
     @media (max-width: 640px) {
@@ -1136,7 +1136,7 @@
           </div>
         </div>
 
-        <div class="plain-english" id="fhbgPlainEnglish" style="margin: 20px 0; background:#dcfce7; border-color:#22c55e;"></div>
+        <div class="plain-english" id="fhbgPlainEnglish" style="margin: 20px 0; background:#e3f7ea; border-color:#16a34a;"></div>
 
         <div class="visual-block">
           <div class="visual-title">Your upfront cash under the 5% scheme</div>
@@ -2034,13 +2034,13 @@
       const pill = document.getElementById('fhbgSchemePill');
       if (withinCap && price > 0) {
         pill.style.display = 'inline-flex';
-        pill.style.background = '#dcfce7';
-        pill.style.color = '#166534';
+        pill.style.background = '#e3f7ea';
+        pill.style.color = '#14532d';
         pill.textContent = '✓ No LMI with government guarantee (if eligible) — 5% deposit on property';
       } else if (price > 0) {
         pill.style.display = 'inline-flex';
-        pill.style.background = '#fee2e2';
-        pill.style.color = '#991b1b';
+        pill.style.background = '#fbdedd';
+        pill.style.color = '#7f1d1d';
         pill.textContent = 'Price cap exceeded — confirm eligibility with a participating lender';
       } else {
         pill.style.display = 'none';
